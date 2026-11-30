@@ -2,6 +2,41 @@
 
 Read this first when resuming. Update it at the end of each session.
 
+## As of 2026-11-30 (supersedes every section below where they differ)
+
+- **No code or method work since 2026-11-03.** The WWW'27 deadline (10-25) passed; `paper/main.tex`
+  still carries 44 `\tbd{}` and a fusion framing the runs contradict. The 152-job heavy queue
+  finished 10-12 (done=144 skipped=4 failed=2 blocked=2); a 5-job N4 seed top-up finished 11-03.
+  No jobs running.
+- **The MIND vocabulary confound is settled — it is NOT the explanation.** The 11-27 sweep
+  (`results/vocab_sweep/`, seed 42, val only) varies `min_categr_count ∈ {2,5,10,20}` with every
+  tuned hyperparameter fixed. The threshold moves baseline val AUC by ≤0.0256, **non-monotonically**,
+  and for FiGNN the larger vocabulary is *worse* (0.6599 at m2 vs 0.6855 at m20). The best cell in
+  the sweep (TransAct m10, 0.7090) still trails HUG N4 (0.7366, k=3) by 0.0276. Residual gap:
+  baselines at m2 get 17,665 items vs HUG's 48,148, so full parity still needs
+  `vocab_from_history=True` at m2.
+- **The real problem on MIND is baseline fitting, not vocabulary.** All four tuned deep baselines
+  score *below* a 13-feature logistic regression on the same features (LogReg 0.7142 val vs WuKong
+  0.7024, TransAct 0.7024, FiGNN 0.6827, DCNv2 0.6660; DCNv2 is also below `item_ctr_known` alone at
+  0.6969). HUG N4 clears the LogReg floor by +0.0224 — that is the only MIND margin that does not
+  depend on the baseline pipeline. **My call: claim the LogReg margin, audit the baselines before
+  claiming anything over them.**
+- **Fusion is not the contribution.** On MIND plain concat (N4, 0.7602 test) beats evidence-gated
+  (0.7563), MISA (0.7292) and sparse codes (0.7052). The paper's framing must be rewritten around
+  the conditional graph finding plus the sparsity result.
+- **Defensible headline:** the graph pays off where the matrix is sparse and items turn over
+  (MIND N0→N4 +0.0330 test, superadditive over graph-only +0.0139 and sequence-only +0.0120) and not
+  otherwise (KuaiRand N0→N4 +0.0013, whole HUG family inside a 0.003 band below every baseline).
+- **Deployability result:** dropping MIND's `skipped`/`rev_skipped` edges (82.4% of 45.4M) costs
+  0.0014 val AUC and is 3.3× faster per epoch (1347s → 410s). The old "41% less memory" claim is
+  **unverified** — no memory figure is in either run log.
+- **At-risk artifacts rescued into the repo** (`results/`): the 11-04 data atlas (builder + 19 CSVs,
+  was only in a `/tmp` scratchpad), the vocab sweep, and the sparsity probe. `~/HUG-heavy/runs/`
+  remains untracked and is still the only home for checkpoints and prediction dumps.
+- **Next, in order:** (1) MIND baselines at m2 with `vocab_from_history=True`, 3 seeds; (2) audit
+  MIND baseline fitting; (3) MIND N0/N2 to 3 seeds; (4) regenerate figures; (5) rewrite the paper
+  framing. See `docs/POSTER.md` §10.
+
 ## As of 2026-10-09 13:00 EDT (supersedes the 10-06 section below where they differ)
 
 - **Stage 1a (KuaiRand tuning) done 10-07**, best val AUC: DCNv2 0.7912, FiGNN 0.7912, N1 0.7812,

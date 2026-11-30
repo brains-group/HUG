@@ -1,0 +1,186 @@
+{
+  "job": "FiGNN_m10_s42",
+  "kind": "baseline",
+  "model": "FiGNN",
+  "arm": null,
+  "seed": 42,
+  "config_hash": null,
+  "val": {
+    "split": "val",
+    "loss": 0.15961279210001286,
+    "auc": 0.6809170100580273,
+    "ap": 0.0797512709026952,
+    "logloss": 0.15961279210001286,
+    "ndcg10": 0.3314027664946008,
+    "n_samples": 3463936,
+    "n_pos": 133934,
+    "auc_cold": 0.6671572794587896,
+    "auc_warm": 0.682689559315572,
+    "n_cold": 726255,
+    "buckets": {
+      "video_train_count": {
+        "0": {
+          "auc": 0.6612651792020017,
+          "n": 538999
+        },
+        "1-4": {
+          "auc": 0.688098145686689,
+          "n": 897285
+        },
+        ">=5": {
+          "auc": 0.6733121751232439,
+          "n": 2027652
+        }
+      },
+      "coldwarm": {
+        "cold": {
+          "auc": 0.6671572794587896,
+          "n": 726255
+        },
+        "warm": {
+          "auc": 0.682689559315572,
+          "n": 2737681
+        }
+      },
+      "history_len": {
+        "0": {
+          "auc": 0.6746378778478612,
+          "n": 10636
+        },
+        "1-9": {
+          "auc": 0.6624963635873696,
+          "n": 674271
+        },
+        "10-49": {
+          "auc": 0.6843425130500566,
+          "n": 1777500
+        },
+        "50": {
+          "auc": 0.7001897985523414,
+          "n": 1001529
+        }
+      }
+    }
+  },
+  "holdout": {
+    "split": "holdout",
+    "loss": 0.15545578599712848,
+    "auc": 0.7287573490595913,
+    "ap": 0.15632283197817576,
+    "logloss": 0.15545578599712848,
+    "ndcg10": 0.6505786059994269,
+    "n_samples": 660315,
+    "n_pos": 27170,
+    "auc_cold": 0.7354037999057386,
+    "auc_warm": 0.7238105140100904,
+    "n_cold": 185600,
+    "buckets": {
+      "video_train_count": {
+        "1-4": {
+          "auc": 0.6620884955752212,
+          "n": 590
+        },
+        ">=5": {
+          "auc": 0.7288470339441071,
+          "n": 659725
+        }
+      },
+      "coldwarm": {
+        "cold": {
+          "auc": 0.7354037999057386,
+          "n": 185600
+        },
+        "warm": {
+          "auc": 0.7238105140100904,
+          "n": 474715
+        }
+      },
+      "history_len": {
+        "0": {
+          "auc": 0.7397710481766191,
+          "n": 4092
+        },
+        "1-9": {
+          "auc": 0.7356964795738815,
+          "n": 148421
+        },
+        "10-49": {
+          "auc": 0.7281891342278093,
+          "n": 340224
+        },
+        "50": {
+          "auc": 0.7209293614297517,
+          "n": 167578
+        }
+      }
+    }
+  },
+  "test": null,
+  "test_is_dry_run_substitute": false,
+  "best_epoch": null,
+  "params": {
+    "model_root": "/home/dasgua3/HUG-heavy/runs/vocab_sweep/FiGNN_m10_s42",
+    "num_workers": 4,
+    "verbose": 0,
+    "early_stop_patience": 2,
+    "pickle_feature_encoder": true,
+    "save_best_only": true,
+    "eval_steps": null,
+    "debug_mode": false,
+    "group_id": null,
+    "use_features": null,
+    "feature_specs": null,
+    "feature_config": null,
+    "model": "FiGNN",
+    "dataset_id": "mind_noseq_m10",
+    "loss": "binary_crossentropy",
+    "task": "binary_classification",
+    "optimizer": "adam",
+    "learning_rate": 0.0005,
+    "embedding_regularizer": 0,
+    "net_regularizer": 0,
+    "batch_size": 4096,
+    "embedding_dim": 32,
+    "gnn_layers": 3,
+    "use_residual": true,
+    "use_gru": true,
+    "reuse_graph_layer": false,
+    "epochs": 20,
+    "shuffle": true,
+    "seed": 42,
+    "monitor": "AUC",
+    "monitor_mode": "max",
+    "model_id": "FiGNN",
+    "data_root": "/home/dasgua3/HUG-heavy/Baselines/data/processed",
+    "data_format": "csv",
+    "train_data": "/home/dasgua3/HUG-heavy/Baselines/data/processed/mind_noseq_m10/train",
+    "valid_data": "/home/dasgua3/HUG-heavy/Baselines/data/processed/mind_noseq_m10/valid",
+    "test_data": "/home/dasgua3/HUG-heavy/Baselines/data/processed/mind_noseq_m10/test",
+    "min_categr_count": 10,
+    "gpu": 1
+  },
+  "tuned": {
+    "embedding_dim": 32,
+    "embedding_regularizer": 0,
+    "learning_rate": 0.0005,
+    "min_categr_count": 10
+  },
+  "vocab_from_history": false,
+  "n_params": 4046816,
+  "checkpoint_mb": 16.2,
+  "environment": {
+    "python": "3.10.20",
+    "torch": "2.5.1",
+    "cuda": "12.1",
+    "torch_geometric": "2.6.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "fuxictr": "2.3.9"
+  },
+  "git": {
+    "commit": "6cfc0d3ef6cb83c6f8e67b30bb7a71064dab10d0",
+    "dirty_diff_sha256": "clean",
+    "code_compat_version": "1"
+  }
+}

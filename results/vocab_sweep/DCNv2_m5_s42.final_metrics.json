@@ -1,0 +1,191 @@
+{
+  "job": "DCNv2_m5_s42",
+  "kind": "baseline",
+  "model": "DCNv2",
+  "arm": null,
+  "seed": 42,
+  "config_hash": null,
+  "val": {
+    "split": "val",
+    "loss": 0.23975800756058244,
+    "auc": 0.6588208046612369,
+    "ap": 0.061341053628675604,
+    "logloss": 0.23975800756058244,
+    "ndcg10": 0.33254052255000527,
+    "n_samples": 3463936,
+    "n_pos": 133934,
+    "auc_cold": 0.6462521761123734,
+    "auc_warm": 0.6598085670755027,
+    "n_cold": 726255,
+    "buckets": {
+      "video_train_count": {
+        "0": {
+          "auc": 0.6410648151546032,
+          "n": 538999
+        },
+        "1-4": {
+          "auc": 0.6450663580286559,
+          "n": 897285
+        },
+        ">=5": {
+          "auc": 0.6612139021460043,
+          "n": 2027652
+        }
+      },
+      "coldwarm": {
+        "cold": {
+          "auc": 0.6462521761123734,
+          "n": 726255
+        },
+        "warm": {
+          "auc": 0.6598085670755027,
+          "n": 2737681
+        }
+      },
+      "history_len": {
+        "0": {
+          "auc": 0.6254112380656947,
+          "n": 10636
+        },
+        "1-9": {
+          "auc": 0.611186591624497,
+          "n": 674271
+        },
+        "10-49": {
+          "auc": 0.6654766619180639,
+          "n": 1777500
+        },
+        "50": {
+          "auc": 0.7124358206144015,
+          "n": 1001529
+        }
+      }
+    }
+  },
+  "holdout": {
+    "split": "holdout",
+    "loss": 0.15145408233224134,
+    "auc": 0.755675937549176,
+    "ap": 0.17559095622136506,
+    "logloss": 0.15145408233224134,
+    "ndcg10": 0.66801948709062,
+    "n_samples": 660315,
+    "n_pos": 27170,
+    "auc_cold": 0.757215041213247,
+    "auc_warm": 0.753106701010055,
+    "n_cold": 185600,
+    "buckets": {
+      "video_train_count": {
+        "1-4": {
+          "auc": 0.736,
+          "n": 590
+        },
+        ">=5": {
+          "auc": 0.755697653691178,
+          "n": 659725
+        }
+      },
+      "coldwarm": {
+        "cold": {
+          "auc": 0.757215041213247,
+          "n": 185600
+        },
+        "warm": {
+          "auc": 0.753106701010055,
+          "n": 474715
+        }
+      },
+      "history_len": {
+        "0": {
+          "auc": 0.7622524453167484,
+          "n": 4092
+        },
+        "1-9": {
+          "auc": 0.7647326483815018,
+          "n": 148421
+        },
+        "10-49": {
+          "auc": 0.7541897110247341,
+          "n": 340224
+        },
+        "50": {
+          "auc": 0.7487624356847824,
+          "n": 167578
+        }
+      }
+    }
+  },
+  "test": null,
+  "test_is_dry_run_substitute": false,
+  "best_epoch": null,
+  "params": {
+    "model_root": "/home/dasgua3/HUG-heavy/runs/vocab_sweep/DCNv2_m5_s42",
+    "num_workers": 4,
+    "verbose": 0,
+    "early_stop_patience": 2,
+    "pickle_feature_encoder": true,
+    "save_best_only": true,
+    "eval_steps": null,
+    "debug_mode": false,
+    "group_id": null,
+    "use_features": null,
+    "feature_specs": null,
+    "feature_config": null,
+    "model": "DCNv2",
+    "dataset_id": "mind_noseq_m5",
+    "loss": "binary_crossentropy",
+    "task": "binary_classification",
+    "optimizer": "adam",
+    "model_structure": "parallel",
+    "use_low_rank_mixture": false,
+    "low_rank": 32,
+    "num_experts": 4,
+    "learning_rate": 0.001,
+    "embedding_regularizer": 1e-05,
+    "net_regularizer": 0,
+    "batch_size": 4096,
+    "embedding_dim": 32,
+    "dnn_activations": "relu",
+    "num_cross_layers": 3,
+    "net_dropout": 0.0,
+    "batch_norm": false,
+    "epochs": 20,
+    "shuffle": true,
+    "seed": 42,
+    "monitor": "AUC",
+    "monitor_mode": "max",
+    "model_id": "DCNv2",
+    "data_root": "/home/dasgua3/HUG-heavy/Baselines/data/processed",
+    "data_format": "csv",
+    "train_data": "/home/dasgua3/HUG-heavy/Baselines/data/processed/mind_noseq_m5/train",
+    "valid_data": "/home/dasgua3/HUG-heavy/Baselines/data/processed/mind_noseq_m5/valid",
+    "test_data": "/home/dasgua3/HUG-heavy/Baselines/data/processed/mind_noseq_m5/test",
+    "min_categr_count": 5,
+    "gpu": 1
+  },
+  "tuned": {
+    "embedding_dim": 32,
+    "embedding_regularizer": 1e-05,
+    "learning_rate": 0.001,
+    "net_dropout": 0.0,
+    "min_categr_count": 5
+  },
+  "vocab_from_history": false,
+  "n_params": 4902497,
+  "checkpoint_mb": 19.6,
+  "environment": {
+    "python": "3.10.20",
+    "torch": "2.5.1",
+    "cuda": "12.1",
+    "torch_geometric": "2.6.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "fuxictr": "2.3.9"
+  },
+  "git": {
+    "commit": "6cfc0d3ef6cb83c6f8e67b30bb7a71064dab10d0",
+    "dirty_diff_sha256": "clean",
+    "code_compat_version": "1"
+  }
+}

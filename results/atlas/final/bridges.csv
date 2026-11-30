@@ -1,0 +1,7 @@
+dataset,bridge,rows,has_bridge,bridge_seen_in_train
+KuaiRand-1K,Author,all,1.0,0.8502
+KuaiRand-1K,Author,cold,1.0,0.7532
+KuaiRand-1K,Primary tag,cold,1.0,1.0
+MIND,Entity,all,0.8008,0.7853
+MIND,Entity,cold,0.793,0.6928
+MIND,Subcategory,cold,1.0,0.9993

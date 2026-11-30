@@ -1,0 +1,7 @@
+dataset,bridge,rows,has_bridge,bridge_seen_in_train
+KuaiRand-1K,Author,all valid rows,1.0,0.8501947205300844
+KuaiRand-1K,Author,cold-item rows,1.0,0.7532097205854508
+KuaiRand-1K,Primary tag,cold-item rows,1.0,1.0
+MIND,Entity,all valid rows,0.8008369669647476,0.7852515173490503
+MIND,Entity,cold-item rows,0.7929532336794688,0.6927916378323522
+MIND,Subcategory,cold-item rows,1.0,0.9992690153414013

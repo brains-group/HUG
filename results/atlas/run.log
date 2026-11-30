@@ -1,0 +1,20 @@
+[    0.0s] KuaiRand-1K reading train/valid/holdout
+[   48.9s] KuaiRand-1K train 7,777,993 valid 1,169,625 holdout 409,368 test 2,339,250
+[  123.8s] KuaiRand-1K categoricals done
+[  139.2s] KuaiRand-1K crosses done
+[  174.5s] KuaiRand-1K history affinity done
+[  189.5s] KuaiRand-1K logistic regression done
+[  194.4s] KuaiRand-1K graph done {'interacted': 11696236, 'clicked': 4414503, 'liked': 182411, 'followed': 11348, 'commented': 31058, 'forwarded': 9187, 'hated': 10838, 'follows': 11348, 'made_by': 4361638, 'tagged_as': 5196590, 'next_in_session': 11548326}
+[  201.5s] MIND reading train/valid/holdout
+[  217.2s] MIND train 12,545,976 valid 3,463,936 holdout 660,315 test 2,832,473
+[  242.5s] MIND categoricals done
+[  271.0s] MIND crosses done
+[  329.8s] MIND history affinity done
+[  329.9s] MIND csv↔bundle alignment ok: True
+/tmp/claude-163583/-home-dasgua3/023b7db2-d5f3-4a09-8417-7fc17d39205d/scratchpad/atlas/build_atlas.py:276: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  coverage=round(float(j.seen.fillna(False).astype(bool).mean()), 4))
+/tmp/claude-163583/-home-dasgua3/023b7db2-d5f3-4a09-8417-7fc17d39205d/scratchpad/atlas/build_atlas.py:278: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  seen_bridge = j.seen.fillna(False).astype(bool).to_numpy()
+[  357.9s] MIND logistic regression done
+[  357.9s] MIND graph done {'clicked': 3536819, 'rev_clicked': 3536819, 'skipped': 18710658, 'rev_skipped': 18710658, 'in_category': 72497, 'rev_in_category': 72497, 'in_subcategory': 72497, 'rev_in_subcategory': 72497, 'part_of': 295, 'rev_part_of': 295, 'mentions': 173552, 'rev_mentions': 173552, 'next_click': 304855}
+[  359.7s] all done

@@ -220,3 +220,5 @@ Baselines/data
 runs/**/*.pt
 MIND/
 ZhihuRec/
+runs/**/*.npz
+runs/**/*.model

@@ -1,0 +1,191 @@
+{
+  "job": "DCNv2_m20_s42",
+  "kind": "baseline",
+  "model": "DCNv2",
+  "arm": null,
+  "seed": 42,
+  "config_hash": null,
+  "val": {
+    "split": "val",
+    "loss": 0.22259440671652625,
+    "auc": 0.6683865858387291,
+    "ap": 0.07324808200218412,
+    "logloss": 0.22259440671652625,
+    "ndcg10": 0.32677750265281913,
+    "n_samples": 3463936,
+    "n_pos": 133934,
+    "auc_cold": 0.6532418951076553,
+    "auc_warm": 0.6697722764856608,
+    "n_cold": 726255,
+    "buckets": {
+      "video_train_count": {
+        "0": {
+          "auc": 0.6460650460847374,
+          "n": 538999
+        },
+        "1-4": {
+          "auc": 0.6595577585302608,
+          "n": 897285
+        },
+        ">=5": {
+          "auc": 0.668286571959533,
+          "n": 2027652
+        }
+      },
+      "coldwarm": {
+        "cold": {
+          "auc": 0.6532418951076553,
+          "n": 726255
+        },
+        "warm": {
+          "auc": 0.6697722764856608,
+          "n": 2737681
+        }
+      },
+      "history_len": {
+        "0": {
+          "auc": 0.6765568452073208,
+          "n": 10636
+        },
+        "1-9": {
+          "auc": 0.6576877712220623,
+          "n": 674271
+        },
+        "10-49": {
+          "auc": 0.6733447040953853,
+          "n": 1777500
+        },
+        "50": {
+          "auc": 0.698903783720211,
+          "n": 1001529
+        }
+      }
+    }
+  },
+  "holdout": {
+    "split": "holdout",
+    "loss": 0.15386209005160625,
+    "auc": 0.7404140799558745,
+    "ap": 0.16121419917689467,
+    "logloss": 0.15386209005160625,
+    "ndcg10": 0.6503788078316409,
+    "n_samples": 660315,
+    "n_pos": 27170,
+    "auc_cold": 0.7458332613194147,
+    "auc_warm": 0.7358984062224738,
+    "n_cold": 185600,
+    "buckets": {
+      "video_train_count": {
+        "1-4": {
+          "auc": 0.7263008849557522,
+          "n": 590
+        },
+        ">=5": {
+          "auc": 0.7404376461417574,
+          "n": 659725
+        }
+      },
+      "coldwarm": {
+        "cold": {
+          "auc": 0.7458332613194147,
+          "n": 185600
+        },
+        "warm": {
+          "auc": 0.7358984062224738,
+          "n": 474715
+        }
+      },
+      "history_len": {
+        "0": {
+          "auc": 0.7611718508639862,
+          "n": 4092
+        },
+        "1-9": {
+          "auc": 0.7594601737397453,
+          "n": 148421
+        },
+        "10-49": {
+          "auc": 0.7406541379590099,
+          "n": 340224
+        },
+        "50": {
+          "auc": 0.7218629520354273,
+          "n": 167578
+        }
+      }
+    }
+  },
+  "test": null,
+  "test_is_dry_run_substitute": false,
+  "best_epoch": null,
+  "params": {
+    "model_root": "/home/dasgua3/HUG-heavy/runs/vocab_sweep/DCNv2_m20_s42",
+    "num_workers": 4,
+    "verbose": 0,
+    "early_stop_patience": 2,
+    "pickle_feature_encoder": true,
+    "save_best_only": true,
+    "eval_steps": null,
+    "debug_mode": false,
+    "group_id": null,
+    "use_features": null,
+    "feature_specs": null,
+    "feature_config": null,
+    "model": "DCNv2",
+    "dataset_id": "mind_noseq_m20",
+    "loss": "binary_crossentropy",
+    "task": "binary_classification",
+    "optimizer": "adam",
+    "model_structure": "parallel",
+    "use_low_rank_mixture": false,
+    "low_rank": 32,
+    "num_experts": 4,
+    "learning_rate": 0.001,
+    "embedding_regularizer": 1e-05,
+    "net_regularizer": 0,
+    "batch_size": 4096,
+    "embedding_dim": 32,
+    "dnn_activations": "relu",
+    "num_cross_layers": 3,
+    "net_dropout": 0.0,
+    "batch_norm": false,
+    "epochs": 20,
+    "shuffle": true,
+    "seed": 42,
+    "monitor": "AUC",
+    "monitor_mode": "max",
+    "model_id": "DCNv2",
+    "data_root": "/home/dasgua3/HUG-heavy/Baselines/data/processed",
+    "data_format": "csv",
+    "train_data": "/home/dasgua3/HUG-heavy/Baselines/data/processed/mind_noseq_m20/train",
+    "valid_data": "/home/dasgua3/HUG-heavy/Baselines/data/processed/mind_noseq_m20/valid",
+    "test_data": "/home/dasgua3/HUG-heavy/Baselines/data/processed/mind_noseq_m20/test",
+    "min_categr_count": 20,
+    "gpu": 1
+  },
+  "tuned": {
+    "embedding_dim": 32,
+    "embedding_regularizer": 1e-05,
+    "learning_rate": 0.001,
+    "net_dropout": 0.0,
+    "min_categr_count": 20
+  },
+  "vocab_from_history": false,
+  "n_params": 4022657,
+  "checkpoint_mb": 16.1,
+  "environment": {
+    "python": "3.10.20",
+    "torch": "2.5.1",
+    "cuda": "12.1",
+    "torch_geometric": "2.6.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "fuxictr": "2.3.9"
+  },
+  "git": {
+    "commit": "6cfc0d3ef6cb83c6f8e67b30bb7a71064dab10d0",
+    "dirty_diff_sha256": "clean",
+    "code_compat_version": "1"
+  }
+}

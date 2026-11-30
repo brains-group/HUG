@@ -1,0 +1,25 @@
+dataset,model,seeds,val_auc,test_auc,test_auc_sd,test_auc_cold
+KuaiRand-1K,HUG N4 (graph + sequence),3,0.7773,0.7731,0.0016,0.7723
+KuaiRand-1K,HUG N1 (sequence only),3,0.7805,0.7749,0.0009,0.7729
+KuaiRand-1K,HUG N2 (graph only),1,0.7783,0.7726,,0.7711
+KuaiRand-1K,HUG N0 (IDs + context),1,0.778,0.7718,,0.7706
+KuaiRand-1K,HUG N3 (no contrastive loss),3,0.7761,0.7718,0.0006,0.7698
+KuaiRand-1K,"HUG N4, frozen graph",1,0.7291,0.722,,0.7174
+KuaiRand-1K,HUG evidence-gated fusion,3,0.7784,0.7731,0.0004,0.7707
+KuaiRand-1K,HUG sparse fusion,3,0.7753,0.7705,0.0032,0.768
+KuaiRand-1K,HUG MISA fusion,3,0.7761,0.7714,0.0024,0.7684
+KuaiRand-1K,DCNv2,3,0.7907,0.784,0.0001,0.7832
+KuaiRand-1K,FiGNN,3,0.7906,0.7837,0.0003,0.783
+KuaiRand-1K,TransAct,3,0.7851,0.778,0.0004,0.7771
+KuaiRand-1K,WuKong,3,0.7865,0.7791,0.0015,0.7781
+MIND,HUG N4 (graph + sequence),3,0.7366,0.7602,0.0024,0.739
+MIND,HUG N1 (sequence only),3,0.7202,0.7392,0.0094,0.731
+MIND,HUG N2 (graph only),1,0.7214,0.7411,,0.7156
+MIND,HUG N0 (IDs + context),1,0.6906,0.7272,,0.7084
+MIND,HUG evidence-gated fusion,1,0.7309,0.7563,,0.7338
+MIND,HUG sparse fusion,3,0.6801,0.7052,0.0196,0.6901
+MIND,HUG MISA fusion,1,0.6988,0.7292,,0.7068
+MIND,DCNv2,3,0.666,0.6763,0.0054,0.6663
+MIND,FiGNN,3,0.6827,0.7084,0.0032,0.6878
+MIND,TransAct,3,0.7024,0.725,0.0035,0.7061
+MIND,WuKong,3,0.7024,0.7272,0.0097,0.7033

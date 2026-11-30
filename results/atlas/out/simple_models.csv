@@ -1,0 +1,11 @@
+dataset,model,n_features,auc,auc_cold,auc_within_user
+KuaiRand-1K,User features only,28,0.7172,0.718,0.5003
+KuaiRand-1K,Item features only,14,0.6683,0.6602,0.6069
+KuaiRand-1K,User ID + item + context,17,0.7657,0.7611,0.6543
+KuaiRand-1K,All single features,44,0.7666,0.7618,0.6543
+KuaiRand-1K,All features + user × item crosses,47,0.7727,0.7691,0.6663
+MIND,User features only,2,0.5789,0.5751,0.5002
+MIND,Item features only,7,0.6909,0.6707,0.6664
+MIND,User ID + item + context,10,0.7001,0.6797,0.6665
+MIND,All single features,11,0.7017,0.6814,0.6665
+MIND,All features + user × item crosses,13,0.7142,0.694,0.6813

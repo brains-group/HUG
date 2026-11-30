@@ -1,0 +1,43 @@
+00:01:32  INFO      Environment: python=3.10.20  torch=2.5.1  cuda=12.1  torch_geometric=2.6.1  numpy=1.26.4  pandas=2.3.3  sklearn=1.7.2  fuxictr=2.3.9
+00:02:34  INFO      Split rule day_snap → day_snap  shares=[0.6772, 0.1776, 0.1452]
+00:03:31  INFO      mind adapter: 19,502,700 rows, 119s
+00:03:33  INFO      mind bundle cached → cache/1k/datasets/mind_a39b8f6e4d23061a.pkl (1930 MB)
+00:05:17  INFO      Vocabulary (min_id_count=2): {'users': 131264, 'videos': 48148, 'categoricals': {'category': 18, 'subcategory': 265}, 'oov_share_train_rows': 0.00011153323843413809, 'oov_share_val_rows': 0.20575639965634468}
+00:05:18  INFO      Prepared 7 graph snapshots
+00:06:06  INFO      HUG N4  params={'total': 6978834, 'embedding': 6879760, 'dense': 99074}
+00:06:50  INFO      train e1  1638400/11117762  bce=0.1611  cl=14.7516
+00:07:36  INFO      train e1  3271802/11117762  bce=0.1562  cl=13.4294
+00:08:18  INFO      train e1  4910202/11117762  bce=0.1557  cl=12.1194
+00:09:03  INFO      train e1  6545493/11117762  bce=0.1548  cl=11.1040
+00:09:47  INFO      train e1  8180957/11117762  bce=0.1540  cl=10.5997
+00:10:31  INFO      train e1  9819357/11117762  bce=0.1550  cl=10.1905
+00:11:19  INFO      val  3260822/3463936  
+00:13:12  INFO      epoch 1  train_bce=0.1555  cl=9.8926  [val  ]  loss=0.1496  AUC=0.7343  AP=0.1160  LogLoss=0.1496  nDCG@10=0.3677  n=3,463,936  pos_rate=0.039  AUC cold/warm=0.7243/0.7363 (n_cold=726,255)  (426s)
+00:13:59  INFO      train e2  1638400/11117762  bce=0.1556  cl=7.4912
+00:14:34  INFO      train e2  3272677/11117762  bce=0.1553  cl=7.4579
+00:15:25  INFO      train e2  4911077/11117762  bce=0.1529  cl=7.4734
+00:16:11  INFO      train e2  6546368/11117762  bce=0.1515  cl=7.4390
+00:17:03  INFO      train e2  8181832/11117762  bce=0.1499  cl=7.4540
+00:17:40  INFO      train e2  9820232/11117762  bce=0.1487  cl=7.4880
+00:18:07  INFO      val  3260822/3463936  
+00:20:03  INFO      epoch 2  train_bce=0.1480  cl=7.4804  [val  ]  loss=0.1495  AUC=0.7367  AP=0.1163  LogLoss=0.1495  nDCG@10=0.3686  n=3,463,936  pos_rate=0.039  AUC cold/warm=0.7278/0.7386 (n_cold=726,255)  (410s)
+00:20:41  INFO      train e3  1638400/11117762  bce=0.1439  cl=7.2923
+00:21:17  INFO      train e3  3276800/11117762  bce=0.1442  cl=7.2600
+00:21:59  INFO      train e3  4912091/11117762  bce=0.1463  cl=7.2877
+00:22:49  INFO      train e3  6546368/11117762  bce=0.1473  cl=7.2803
+00:23:38  INFO      train e3  8184768/11117762  bce=0.1454  cl=7.3011
+00:24:21  INFO      train e3  9818170/11117762  bce=0.1442  cl=7.3028
+00:24:58  INFO      val  3260822/3463936  
+00:26:49  INFO      epoch 3  train_bce=0.1431  cl=7.2895  [val  ]  loss=0.1506  AUC=0.7288  AP=0.1116  LogLoss=0.1506  nDCG@10=0.3664  n=3,463,936  pos_rate=0.039  AUC cold/warm=0.7198/0.7321 (n_cold=726,255)  (406s)
+00:27:21  INFO      train e4  1638400/11117762  bce=0.1405  cl=7.2362
+00:28:06  INFO      train e4  3276800/11117762  bce=0.1407  cl=7.2100
+00:28:47  INFO      train e4  4912091/11117762  bce=0.1378  cl=7.2378
+00:29:39  INFO      train e4  6545493/11117762  bce=0.1366  cl=7.2452
+00:30:19  INFO      train e4  8180957/11117762  bce=0.1351  cl=7.2300
+00:31:06  INFO      train e4  9819357/11117762  bce=0.1366  cl=7.2340
+00:31:42  INFO      val  3260822/3463936  
+00:33:37  INFO      epoch 4  train_bce=0.1376  cl=7.2314  [val  ]  loss=0.1518  AUC=0.7211  AP=0.1018  LogLoss=0.1518  nDCG@10=0.3597  n=3,463,936  pos_rate=0.039  AUC cold/warm=0.7111/0.7252 (n_cold=726,255)  (408s)
+00:33:41  INFO      val  3260822/3463936  
+00:36:17  INFO      [val  ]  loss=0.1495  AUC=0.7367  AP=0.1163  LogLoss=0.1495  nDCG@10=0.3686  n=3,463,936  pos_rate=0.039  AUC cold/warm=0.7278/0.7386 (n_cold=726,255)
+[holdout]  loss=0.1478  AUC=0.7838  AP=0.1850  LogLoss=0.1478  nDCG@10=0.6948  n=660,315  pos_rate=0.041  AUC cold/warm=0.7911/0.7790 (n_cold=185,600)
+00:36:17  INFO      Done → runs/sparsity/mind_N4_noskip_s42

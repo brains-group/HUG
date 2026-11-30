@@ -1,0 +1,63 @@
+dataset,feature,column,group,kind,cardinality,auc,auc_cold,auc_warm,auc_within_user,valid_coverage
+KuaiRand-1K,User ID,user_id,user,categorical,994.0,0.7173,0.7182,0.6965,0.5,0.9983
+KuaiRand-1K,User activity level,user_active_degree,user,categorical,7.0,0.5454,0.5377,0.5485,0.5,1.0
+KuaiRand-1K,Low-activity period,is_lowactive_period,user,categorical,1.0,0.5,0.5,0.5,0.5,1.0
+KuaiRand-1K,Is live streamer,is_live_streamer,user,categorical,2.0,0.5034,0.5026,0.5033,0.5,1.0
+KuaiRand-1K,Is video author,is_video_author,user,categorical,2.0,0.5055,0.5059,0.5019,0.5,1.0
+KuaiRand-1K,Follows (range),follow_user_num_range,user,categorical,8.0,0.5112,0.5128,0.5105,0.5,1.0
+KuaiRand-1K,Fans (range),fans_user_num_range,user,categorical,8.0,0.5272,0.5331,0.5071,0.5,1.0
+KuaiRand-1K,Friends (range),friend_user_num_range,user,categorical,7.0,0.5329,0.5378,0.516,0.5,1.0
+KuaiRand-1K,Account age (range),register_days_range,user,categorical,7.0,0.5276,0.5279,0.5243,0.5,1.0
+KuaiRand-1K,User attr 0,onehot_feat0,user,categorical,2.0,0.5211,0.5203,0.5225,0.5,1.0
+KuaiRand-1K,User attr 1,onehot_feat1,user,categorical,7.0,0.5508,0.5468,0.5488,0.5,1.0
+KuaiRand-1K,User attr 2,onehot_feat2,user,categorical,23.0,0.5378,0.5414,0.5254,0.5,1.0
+KuaiRand-1K,User attr 3,onehot_feat3,user,categorical,391.0,0.6442,0.6462,0.6241,0.5,0.9996
+KuaiRand-1K,User attr 4,onehot_feat4,user,categorical,14.0,0.5132,0.5182,0.4976,0.5,1.0
+KuaiRand-1K,User attr 5,onehot_feat5,user,categorical,5.0,0.5009,0.5007,0.5012,0.5,1.0
+KuaiRand-1K,User attr 6,onehot_feat6,user,categorical,3.0,0.5134,0.5097,0.517,0.5,1.0
+KuaiRand-1K,User attr 7,onehot_feat7,user,categorical,37.0,0.5522,0.5553,0.5393,0.5,1.0
+KuaiRand-1K,User attr 8,onehot_feat8,user,categorical,283.0,0.6395,0.643,0.6153,0.5,1.0
+KuaiRand-1K,User attr 9,onehot_feat9,user,categorical,7.0,0.5171,0.5181,0.5139,0.5,1.0
+KuaiRand-1K,User attr 10,onehot_feat10,user,categorical,5.0,0.5166,0.5167,0.5152,0.5,1.0
+KuaiRand-1K,User attr 11,onehot_feat11,user,categorical,3.0,0.5176,0.5175,0.5167,0.5,1.0
+KuaiRand-1K,User attr 12,onehot_feat12,user,categorical,3.0,0.5076,0.5104,0.4972,0.5,1.0
+KuaiRand-1K,User attr 13,onehot_feat13,user,categorical,3.0,0.5105,0.5077,0.5124,0.5,1.0
+KuaiRand-1K,User attr 14,onehot_feat14,user,categorical,3.0,0.51,0.5094,0.5115,0.5,1.0
+KuaiRand-1K,User attr 15,onehot_feat15,user,categorical,3.0,0.5098,0.5091,0.5082,0.5,1.0
+KuaiRand-1K,User attr 16,onehot_feat16,user,categorical,3.0,0.5138,0.5125,0.5134,0.5,1.0
+KuaiRand-1K,User attr 17,onehot_feat17,user,categorical,3.0,0.506,0.5048,0.5066,0.5,1.0
+KuaiRand-1K,Item ID,video_id,item,categorical,3103370.0,0.5819,0.5,0.6504,0.5542,0.3915
+KuaiRand-1K,Author,author_id,item,categorical,1076958.0,0.6443,0.6262,0.6472,0.5923,0.8502
+KuaiRand-1K,Music track,music_id,item,categorical,1917270.0,0.6023,0.5582,0.6402,0.5628,0.6247
+KuaiRand-1K,Music type,music_type,item,categorical,7.0,0.5324,0.5358,0.5173,0.52,1.0
+KuaiRand-1K,Upload type,upload_type,item,categorical,32.0,0.5646,0.5691,0.5362,0.5344,1.0
+KuaiRand-1K,Primary tag,primary_tag,item,categorical,58.0,0.6025,0.6097,0.5667,0.5632,1.0
+KuaiRand-1K,App tab,tab,context,categorical,15.0,0.6422,0.6419,0.6072,0.6034,1.0
+KuaiRand-1K,Hour of day,hour,context,categorical,24.0,0.5136,0.5197,0.5091,0.509,1.0
+KuaiRand-1K,Video duration,duration_s,item,numeric,,0.5312,0.535,0.5086,0.5133,
+KuaiRand-1K,Item CVR so far,global_cvr,item,numeric,,0.6206,0.5918,0.6453,0.5766,
+KuaiRand-1K,Item shows so far,show_cnt_log,item,numeric,,0.5933,0.5887,0.5433,0.5513,
+KuaiRand-1K,Item plays so far,play_cnt_log,item,numeric,,0.6176,0.5962,0.6119,0.5719,
+KuaiRand-1K,Item likes so far,like_cnt_log,item,numeric,,0.521,0.5125,0.521,0.5083,
+KuaiRand-1K,Item follows so far,follow_cnt_log,item,numeric,,0.501,0.5004,0.5005,0.5002,
+KuaiRand-1K,Item shares so far,share_cnt_log,item,numeric,,0.5015,0.5007,0.5015,0.5009,
+KuaiRand-1K,Item comments so far,comment_cnt_log,item,numeric,,0.5078,0.5043,0.5112,0.5037,
+KuaiRand-1K,History length,bucket_history_len,user,categorical,4.0,0.5003,0.5003,0.5006,0.5003,
+KuaiRand-1K,User ID × Author,user_id+author_id,user × item,categorical,5153811.0,0.5943,0.6019,0.5692,0.5417,0.3652
+KuaiRand-1K,User ID × Primary tag,user_id+primary_tag,user × item,categorical,41245.0,0.7353,0.7383,0.7094,0.5873,0.9973
+KuaiRand-1K,User ID × Music type,user_id+music_type,user × item,categorical,5699.0,0.7199,0.7215,0.6975,0.5211,0.9982
+KuaiRand-1K,History share with same author,hist_affinity,user × item,numeric,,0.5053,0.5062,0.5041,0.507,
+MIND,User ID,user_id,user,categorical,131256.0,0.5776,0.5734,0.574,0.5,0.8399
+MIND,Item ID,video_id,item,categorical,19819.0,0.5902,0.5,0.6279,0.583,0.8414
+MIND,Category,category,item,categorical,16.0,0.5401,0.5234,0.5461,0.5273,1.0
+MIND,Subcategory,subcategory,item,categorical,212.0,0.578,0.5293,0.5655,0.5603,0.9999
+MIND,Hour of day,hour,context,categorical,24.0,0.5011,0.5107,0.4948,0.5011,1.0
+MIND,Day of week,dow,context,categorical,5.0,0.5,0.5,0.5,0.5,0.0
+MIND,Item shows so far,item_shows_log,item,numeric,,0.5152,0.5427,0.4893,0.4893,
+MIND,Item clicks so far,item_clicks_log,item,numeric,,0.6026,0.5946,0.5915,0.5731,
+MIND,Item CTR so far,item_ctr_known,item,numeric,,0.6969,0.676,0.6873,0.67,
+MIND,History length,bucket_history_len,user,categorical,4.0,0.5239,0.5225,0.5258,0.5002,
+MIND,User ID × Category,user_id+category,user × item,categorical,1343718.0,0.5959,0.5838,0.5968,0.5576,0.7842
+MIND,User ID × Subcategory,user_id+subcategory,user × item,categorical,4410131.0,0.5774,0.5696,0.5764,0.5502,0.6131
+MIND,History share with same subcategory,hist_affinity,user × item,numeric,,0.5996,0.5816,0.5921,0.5959,
+MIND,Entities (mean),entity,item,categorical (multi-valued),14907.0,0.5475,0.5017,0.5573,0.5469,0.7853

@@ -1,0 +1,27 @@
+dataset,key,model,family,val_auc,val_auc_cold,seeds,test_auc,test_auc_sd,test_auc_cold
+KuaiRand-1K,lr_user,LogReg: user features,Logistic regression,0.7172,0.718,,,,
+KuaiRand-1K,lr_item,LogReg: item features,Logistic regression,0.6683,0.6602,,,,
+KuaiRand-1K,lr_uid_item,LogReg: user ID + item + context,Logistic regression,0.7657,0.7611,,,,
+KuaiRand-1K,lr_all,LogReg: all features,Logistic regression,0.7666,0.7618,,,,
+KuaiRand-1K,lr_all_cross,LogReg: all + user×item crosses,Logistic regression,0.7727,0.7691,,,,
+MIND,lr_user,LogReg: user features,Logistic regression,0.5789,0.5751,,,,
+MIND,lr_item,LogReg: item features,Logistic regression,0.6909,0.6707,,,,
+MIND,lr_uid_item,LogReg: user ID + item + context,Logistic regression,0.7001,0.6797,,,,
+MIND,lr_all,LogReg: all features,Logistic regression,0.7017,0.6814,,,,
+MIND,lr_all_cross,LogReg: all + user×item crosses,Logistic regression,0.7142,0.694,,,,
+KuaiRand-1K,n4,HUG N4 (graph + sequence),HUG,0.7773,,3.0,0.7731,0.0016,0.7723
+KuaiRand-1K,n1,HUG N1 (sequence only),HUG,0.7805,,3.0,0.7749,0.0009,0.7729
+KuaiRand-1K,n2,HUG N2 (graph only),HUG,0.7783,,1.0,0.7726,,0.7711
+KuaiRand-1K,n0,HUG N0 (IDs + context),HUG,0.778,,1.0,0.7718,,0.7706
+KuaiRand-1K,dcnv2,DCNv2,Baseline,0.7907,,3.0,0.784,0.0001,0.7832
+KuaiRand-1K,fignn,FiGNN,Baseline,0.7906,,3.0,0.7837,0.0003,0.783
+KuaiRand-1K,transact,TransAct,Baseline,0.7851,,3.0,0.778,0.0004,0.7771
+KuaiRand-1K,wukong,WuKong,Baseline,0.7865,,3.0,0.7791,0.0015,0.7781
+MIND,n4,HUG N4 (graph + sequence),HUG,0.7366,,3.0,0.7602,0.0024,0.739
+MIND,n1,HUG N1 (sequence only),HUG,0.7202,,3.0,0.7392,0.0094,0.731
+MIND,n2,HUG N2 (graph only),HUG,0.7214,,1.0,0.7411,,0.7156
+MIND,n0,HUG N0 (IDs + context),HUG,0.6906,,1.0,0.7272,,0.7084
+MIND,dcnv2,DCNv2,Baseline,0.666,,3.0,0.6763,0.0054,0.6663
+MIND,fignn,FiGNN,Baseline,0.6827,,3.0,0.7084,0.0032,0.6878
+MIND,transact,TransAct,Baseline,0.7024,,3.0,0.725,0.0035,0.7061
+MIND,wukong,WuKong,Baseline,0.7024,,3.0,0.7272,0.0097,0.7033
