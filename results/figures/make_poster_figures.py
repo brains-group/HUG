@@ -372,8 +372,178 @@ def f6():
               "them all alike. Source: results/atlas/final/graph.csv")
     save(fig, "f6_relation_weights")
 
+
+# ===================================== F7 — why KuaiRand alone could not answer it
+def f7():
+    hist = pd.read_csv(RESULTS / "atlas/out/history_buckets.csv")
+    cold = pd.read_csv(RESULTS / "atlas/out/cold_buckets.csv")
+    splits = pd.read_csv(RESULTS / "atlas/final/splits.csv")
+    tr = splits[splits.split == "train"].set_index("dataset")
+    ds_order = ["MIND", "KuaiRand-1K"]
+    cols = {"MIND": BLUE, "KuaiRand-1K": ORANGE}
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.6),
+                             gridspec_kw={"width_ratios": [1.0, 1.2], "wspace": 0.28})
+
+    # (a) scale: the two datasets sit on opposite sides of both axes
+    ax = axes[0]
+    for row, field in [(1, "users"), (0, "items")]:
+        vals = [tr.loc[d, field] for d in ds_order]
+        ax.plot(vals, [row + 0.16, row - 0.16], color=MUTE, lw=1.5, zorder=1)
+        for j, ds in enumerate(ds_order):
+            y = row + (0.16 if j == 0 else -0.16)
+            ax.plot([vals[j]], [y], "o", ms=11, color=cols[ds], mec=SURF, mew=2, zorder=3)
+            ax.annotate(f"{int(vals[j]):,}", (vals[j], y), textcoords="offset points",
+                        xytext=(12, 0), va="center", fontsize=9.5, color=INK)
+    ax.set_xscale("log")
+    ax.set_xlim(300, 2.5e7)
+    ax.set_ylim(-0.75, 1.75)
+    ax.set_yticks([0, 1]); ax.set_yticklabels(["Items", "Users"], fontsize=10.5)
+    ax.set_xlabel("count in the training split (log scale)")
+    ax.grid(axis="y", visible=False)
+    ax.set_title("Scale: opposite on both axes", fontsize=11,
+                 fontweight="bold", loc="left", pad=8)
+    handles = [plt.Line2D([], [], marker="o", ls="", ms=9, color=cols[d]) for d in ds_order]
+    ax.legend(handles, ds_order, loc="upper left", bbox_to_anchor=(0.0, 1.0), ncol=2)
+
+    # (b) history saturation: the axis that actually separates them
+    ax = axes[1]
+    # the 0-step bucket is a 0.3% sliver on MIND and invisible on a stacked bar,
+    # so it is folded into "under 10 steps" rather than drawn as a phantom segment
+    buckets = [("under 10 steps", ["0", "1-9"]), ("10-49 steps", ["10-49"]),
+               ("50 steps", ["50"])]
+    ramp = ["#84b9f3", "#257de0", "#1757ac"]
+    ht = hist[hist.split == "test"].set_index(["dataset", "bucket"])
+    for i, ds in enumerate(ds_order):
+        left = 0.0
+        for (bname, keys), c in zip(buckets, ramp):
+            w = sum(ht.loc[(ds, k), "share_of_rows"] for k in keys) * 100
+            ax.barh(i, w, left=left, height=0.46, color=c,
+                    edgecolor=SURF, linewidth=2, zorder=3)
+            if w > 7:
+                ax.annotate(f"{w:.0f}%", (left + w / 2, i), ha="center", va="center",
+                            fontsize=10.5, color=SURF, fontweight="bold")
+            left += w
+    ax.set_yticks(range(len(ds_order)))
+    ax.set_yticklabels(ds_order, fontsize=10.5)
+    ax.set_xlim(0, 100); ax.set_ylim(-0.75, 1.75)
+    ax.set_xlabel("share of test rows (%)")
+    ax.grid(axis="y", visible=False)
+    ax.set_title("History length: KuaiRand is saturated, MIND is not",
+                 fontsize=11, fontweight="bold", loc="left", pad=8)
+    hs = [plt.Rectangle((0, 0), 1, 1, color=c) for c in ramp]
+    ax.legend(hs, [b for b, _ in buckets], loc="center left",
+              bbox_to_anchor=(0.0, 0.5), ncol=3, fontsize=9)
+
+    ct = cold[(cold.split == "test") & (cold.bucket == "0")].set_index("dataset")
+    fig.suptitle("Why one dataset could not answer the question",
+                 x=0.0, ha="left", fontsize=13.5, fontweight="bold", y=1.11)
+    fig.text(0.0, 1.025, "cold-item share of test rows is MATCHED — "
+             f"MIND {ct.loc['MIND','share_of_rows']*100:.1f}%, KuaiRand {ct.loc['KuaiRand-1K','share_of_rows']*100:.1f}% — "
+             "so item coldness cannot be what separates them",
+             ha="left", va="top", fontsize=10, color=INK2)
+    note(fig, "KuaiRand-1K is 994 users against 3.1M near-unique videos, and 99.9% of its test rows already carry a full 50-step\n"
+              "history — the sequence model sees everything there is to see, leaving the graph nothing to add. MIND is the opposite.\n"
+              "On KuaiRand alone, \"the method does not work\" and \"this dataset has no room for it\" are indistinguishable.\n"
+              "Source: results/atlas/final/splits.csv, results/atlas/out/history_buckets.csv, results/atlas/out/cold_buckets.csv")
+    save(fig, "f7_dataset_contrast")
+
+# ===================================== F8 — what the graph is actually worth, two ways
+def f8():
+    groups = [("graph added to the ID + context backbone\n(N2 − N0)", "n2", "n0"),
+              ("graph added to the sequence model\n(N4 − N1)", "n4", "n1")]
+    ds_order = ["MIND", "KuaiRand-1K"]
+    fig, ax = plt.subplots(figsize=(9.4, 5.2))
+    width, xs = 0.30, []
+    for i, (_, hi, lo) in enumerate(groups):
+        for j, ds in enumerate(ds_order):
+            d = arm(ds, hi, "test_auc") - arm(ds, lo, "test_auc")
+            x = i + (j - 0.5) * width
+            xs.append((x, ds, hi, lo, d))
+            ax.bar(x, d, width=width * 0.88, color=BLUE if d > 0 else "#ec4647",
+                   edgecolor=SURF, linewidth=2, zorder=3)
+            ax.annotate(f"{d:+.4f}".replace("-", "−"), (x, d),
+                        textcoords="offset points", xytext=(0, 7 if d > 0 else -17),
+                        ha="center", fontsize=10.5, color=INK, fontweight="bold")
+    # one uniform label band under the axis for every bar
+    for x, ds, hi, lo, d in xs:
+        sds = [arm(ds, k, "test_auc_sd") for k in (hi, lo)]
+        tag = "both arms k=1\nno noise estimate" if all(np.isnan(v) for v in sds) \
+              else f"seed sd up to\n{np.nanmax(sds):.4f}"
+        ax.annotate(ds, (x, -0.055), xycoords=("data", "axes fraction"),
+                    ha="center", va="top", fontsize=9.5, color=INK, clip_on=False)
+        ax.annotate(tag, (x, -0.105), xycoords=("data", "axes fraction"),
+                    ha="center", va="top", fontsize=8, color=INK2, clip_on=False)
+    for i, (lbl, _, _) in enumerate(groups):
+        ax.annotate(lbl, (i, 0.995), xycoords=("data", "axes fraction"),
+                    ha="center", va="top", fontsize=10, color=INK, fontweight="bold")
+    ax.axhline(0, color=INK, lw=1.3, zorder=4)
+    ax.set_xticks([])
+    ax.set_ylim(-0.0075, 0.030)
+    ax.set_xlim(-0.55, 1.55)
+    ax.set_ylabel("Change in test AUC from adding the graph")
+    ax.grid(axis="x", visible=False)
+    ax.annotate("KuaiRand: the graph adds nothing on top\nof the sequence model",
+                (0.985, 0.33), xycoords="axes fraction", ha="right", va="center",
+                fontsize=9, color="#ec4647", fontweight="bold")
+    fig.suptitle("What the graph is worth, measured two ways",
+                 x=0.0, ha="left", fontsize=13.5, fontweight="bold", y=1.0)
+    ax.set_title("the same component and the same code, opposite verdicts on the two datasets",
+                 fontsize=10, color=INK2, loc="left", pad=22)
+    note(fig, "Differences of arm means on test AUC. Where both arms are single-seed there is no noise estimate at all, and those "
+              "bars must not be read as significant. Where seeds exist, the largest arm sd is shown as the scale of seed noise — "
+              "it is not a confidence interval on the difference. Source: results/atlas/final/ladder.csv")
+    save(fig, "f8_graph_gain_two_ways")
+
+# ===================================== F9 — the method work, and what actually won
+def f9():
+    models = pd.read_csv(RESULTS / "atlas/out/models.csv")
+    designed = ["HUG evidence-gated fusion", "HUG sparse fusion", "HUG MISA fusion"]
+    winner = "HUG N4 (graph + sequence)"
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.0),
+                             gridspec_kw={"wspace": 0.62})
+    for ax, ds, xmax in zip(axes, ["MIND", "KuaiRand-1K"], [0.787, 0.800]):
+        sub = models[(models.dataset == ds) &
+                     (models.model.str.startswith("HUG"))].sort_values("test_auc")
+        for i, r in enumerate(sub.itertuples()):
+            c = BLUE if r.model == winner else (ORANGE if r.model in designed else MUTE)
+            ax.barh(i, r.test_auc - 0.50, left=0.50, height=0.6, color=c,
+                    edgecolor=SURF, linewidth=2, zorder=3)
+            k1 = "  k=1" if r.seeds == 1 else ""
+            ax.annotate(f"{r.test_auc:.4f}{k1}", (r.test_auc, i),
+                        textcoords="offset points", xytext=(6, 0), va="center",
+                        fontsize=9, color=INK,
+                        fontweight="bold" if r.model == winner else "normal")
+        ax.set_yticks(range(len(sub)))
+        ax.set_yticklabels([m.replace("HUG ", "") for m in sub.model], fontsize=9)
+        ax.set_xlim(0.50, xmax)
+        ax.set_ylim(-1.05, len(sub) - 0.25)
+        ax.set_xlabel("Test AUC")
+        ax.grid(axis="y", visible=False)
+        ax.set_title(ds, fontsize=12, fontweight="bold", loc="left", pad=8)
+    axes[0].annotate("plain concat beats every\ndesigned fusion head",
+                     (0.985, 0.012), xycoords="axes fraction", ha="right", va="bottom",
+                     fontsize=9, color=BLUE, fontweight="bold")
+    kr = models[(models.dataset == "KuaiRand-1K") &
+                (models.model.str.startswith("HUG")) &
+                (models.model != "HUG N4, frozen graph")]
+    span = kr.test_auc.max() - kr.test_auc.min()
+    axes[1].annotate(f"the whole family spans just {span:.4f} AUC\n(frozen graph aside)",
+                     (0.985, 0.012), xycoords="axes fraction", ha="right", va="bottom",
+                     fontsize=9, color=INK2)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (BLUE, ORANGE, MUTE)]
+    fig.legend(handles, ["plain concatenation (N4)", "designed fusion heads", "ablations"],
+               loc="upper left", bbox_to_anchor=(0.0, 1.015), ncol=3, fontsize=9.5)
+    fig.suptitle("The method panel: four fusion designs were built, and the simplest one won",
+                 x=0.0, ha="left", fontsize=13.5, fontweight="bold", y=1.08)
+    note(fig, "Every HUG variant that was run, both datasets, bars from 0.50 = chance. On MIND plain concatenation beats all three "
+              "designed fusion heads; on KuaiRand the family spans 0.0044 AUC end to end. This is why fusion is NOT presented as the "
+              "contribution — the project's own runs contradict that framing. Arms marked k=1 are single-seed. "
+              "Source: results/atlas/out/models.csv")
+    save(fig, "f9_method_fusion_heads")
+
 if __name__ == "__main__":
     print("building figures →", OUT)
-    for fn in (f1, f2, f3, f4, f5, f6):
+    for fn in (f1, f2, f3, f4, f5, f6, f7, f8, f9):
         fn()
     print("done")
